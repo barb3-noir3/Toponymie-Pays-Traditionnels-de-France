@@ -54,7 +54,7 @@ Par ordre de fiabilité décroissante :
 ### Format des fichiers
 - Un fichier par province ou ensemble régional, dans `donnees/`, nommé en minuscules, sans accent ni espace : `bourbonnais.csv`, `pays-de-caux.csv`, `flandre-maritime.csv`.
 - **UTF-8 sans BOM, séparateur virgule, guillemets doubles** autour des champs contenant une virgule.
-- Les quatorze colonnes standard, **dans l'ordre du README**, sans en ajouter ni en retirer. Une colonne nouvelle se propose dans une Issue et s'ajoute alors à tous les fichiers.
+- Les dix-huit colonnes standard, **dans l'ordre du README**, sans en ajouter ni en retirer. Une colonne nouvelle se propose dans une Issue et s'ajoute alors à tous les fichiers.
 - Une ligne par commune. Le `Code INSEE` est la clé unique **de toute la base** : une commune n'apparaît que dans un seul fichier.
 - **Une cellule sans information reste vide.** On n'écrit jamais `0`, `-`, `?` ou `N/A`.
 

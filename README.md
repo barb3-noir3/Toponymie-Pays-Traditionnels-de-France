@@ -73,6 +73,10 @@ Toutes les communes du périmètre sont rattachées à un pays traditionnel (34�
 | `Certitude` | Degré de confiance dans l'étymologie (liste fermée) | `Probable` |
 | `Type de nom` | Catégorie sémantique du nom (liste fermée) | `Végétation` |
 | `Notes` | Autres formes anciennes, débats, hypothèses écartées | `Autres formes : Anonges (XIIIe s.)` |
+| `Témoin` | Document où la forme ancienne est attestée (charte, cartulaire, pouillé…), tel que cité par l'ouvrage de la colonne `Source` (vide si le document n'est pas encore précisé) | `Cart. Landévenec, acte 35` |
+| `Nature du témoin` | Type de ce document (liste fermée, voir plus bas) | `cartulaire` |
+| `Page` | Page de l'ouvrage de la colonne `Source` où la forme est relevée | `161` |
+| `Acte` | Numéro de l'acte dans cet ouvrage, s'il est numéroté | `35` |
 
 ### Valeurs autorisées
 
@@ -95,6 +99,19 @@ Toutes les communes du périmètre sont rattachées à un pays traditionnel (34�
 
 **Type de nom**
 `Anthroponyme` · `Hagionyme` · `Végétation` · `Habitat` · `Relief` · `Eau (hydronyme, source, gué, marais)` · `Lieu de culte / monastère` · `Fortification / château` · `Terroir / défrichement` · `Sacré / théonyme` · `Limite / frontière` · `Activité (moulin, forge, mine)` · `Voie / passage` · `Faune`
+
+**Nature du témoin** (8 valeurs)
+
+| Valeur | Document |
+|---|---|
+| `original` | Le document lui-même, de la date qu'il porte (charte originale, diplôme) |
+| `copie` | Copie isolée d'un acte, plus tardive que lui (vidimus, copie moderne) |
+| `cartulaire` | Acte recopié dans un cartulaire : date de l'acte et date de la copie diffèrent |
+| `pouillé` | Liste des bénéfices ecclésiastiques d'un diocèse (pouillé, compte de décimes) |
+| `monnaie` | Légende monétaire (monnaies mérovingiennes : borne haute de la datation) |
+| `chronique` | Chronique, vie de saint, récit historique |
+| `censier` | Censier, terrier, compte, rôle, registre, enquête, polyptyque |
+| `autre` | Autre document (inscription, carte, document fiscal…) |
 
 Les définitions, les critères de choix et les cas limites sont détaillés dans [`METHODOLOGIE.md`](METHODOLOGIE.md).
 
