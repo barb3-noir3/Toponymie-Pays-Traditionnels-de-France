@@ -12,7 +12,7 @@ Artense,31,0,0,0
 Artois-Douaisis,621,81,6,0
 Aspres,17,0,0,0
 Astarac,171,0,0,0
-Aubrac,52,0,0,0
+Aubrac,52,1,0,0
 Aunis,117,0,1,0
 Autunois,71,1,1,0
 Auxerrois,93,0,0,0
@@ -39,10 +39,10 @@ Beauvaisis,140,0,0,0
 Bergeracois,108,0,0,0
 Bessin,155,0,0,0
 Bigorre,140,1,0,0
-Biterrois,84,37,1,1
+Biterrois,84,43,11,8
 Blayais,54,0,0,0
 Blésois,24,1,1,0
-Bocage Bourbonnais,133,119,130,4
+Bocage Bourbonnais,133,119,130,10
 Bocage Bressuirais,29,0,0,0
 Bocage Mayennais,73,0,0,0
 Bocage Vendéen,159,0,1,0
@@ -71,7 +71,7 @@ Castrais,36,0,0,0
 Causses du Quercy,171,0,0,0
 Centre Var Pays Brignolais,56,0,0,0
 Cévennes,209,3,2,0
-Cézallier,24,1,0,0
+Cézallier,24,2,0,0
 Chablais Savoyard,83,0,0,0
 Chalonnais,117,0,1,0
 Chalosse,103,4,0,0
@@ -81,7 +81,7 @@ Champagne Berrichonne,172,0,0,0
 Champsaur,12,0,0,0
 Charente Limousine,41,1,1,0
 Charolais,78,1,3,0
-Châtaigneraie,104,0,0,0
+Châtaigneraie,104,3,0,0
 Châtelleraudais,34,0,1,0
 Châtillonnais,105,0,1,0
 Chaumontais,51,0,0,0
@@ -112,7 +112,7 @@ Drôme provençale,63,1,1,1
 Drouais,83,0,0,0
 Embrunais,23,0,0,0
 Entre Deux Mers,225,0,0,0
-Espinousse,47,24,0,0
+Espinousse,47,25,0,0
 Esterel,7,0,0,0
 Fenouillèdes,45,0,0,0
 Fezensaguet,40,0,0,0
@@ -155,14 +155,14 @@ La Saintonge Romane,193,1,1,0
 Lacs et petite montagne,88,7,0,0
 Landais,72,0,0,0
 Laonnois,134,55,2,0
-Larzac,52,11,0,0
+Larzac,52,12,0,0
 Lauragais,233,4,1,0
 Léon,111,1,1,0
 Les Combrailles,169,1,4,0
 Lévèzou,42,0,0,0
 Libournais,76,0,0,0
 Lieuvin,82,1,1,0
-Limagne Bourbonnaise,63,59,62,4
+Limagne Bourbonnaise,63,60,63,11
 Limargue,26,0,0,0
 Littoral,397,2,1,0
 Livradois,135,1,1,0
@@ -185,7 +185,7 @@ Marquenterre,26,0,0,0
 Marseillais,65,1,0,0
 Mauges,42,0,0,0
 Maures,28,0,0,0
-Mauriacois,16,0,0,0
+Mauriacois,16,1,0,0
 Maurienne,65,0,0,0
 Mayenne Angevine,20,0,0,0
 Médoc,52,0,0,0
@@ -193,7 +193,7 @@ Mellois,77,0,1,0
 Mercantour,18,0,0,0
 Minervois,56,10,0,0
 Mirebalais,19,0,0,0
-Montagne Bourbonnaise,46,42,46,2
+Montagne Bourbonnaise,46,42,46,7
 Montagne Limousine,89,0,0,0
 Montagne Noire,86,4,0,0
 Montalbanais,35,0,0,0
@@ -203,8 +203,8 @@ Montpelliérais,106,31,2,0
 Monts de Lacaune,27,2,1,0
 Monts Dôme,18,0,0,0
 Monts Dore,18,0,1,0
-Monts du Cantal,75,0,0,0
-Monts du Lyonnais,189,31,1,0
+Monts du Cantal,75,1,0,0
+Monts du Lyonnais,189,31,2,1
 Mortainais,40,0,0,0
 Morvan,120,0,0,0
 Multien,48,26,48,25
@@ -300,8 +300,8 @@ Pilat,51,0,0,0
 Plaine de Caen,136,0,0,0
 Plaine de la Crau,41,0,0,0
 Plaine vendéenne,31,0,0,0
-Planèze,29,0,0,0
-Plateau de Langres,118,0,0,0
+Planèze,29,2,0,0
+Plateau de Langres,118,1,0,0
 Plateau de Saint-André,143,0,0,0
 Plateau de Sainte-Maure,46,0,0,0
 Poitevin,27,0,0,0
@@ -334,11 +334,11 @@ Saves,40,0,0,0
 Savoie Propre,169,2,0,0
 Ségala,133,0,0,0
 Segréen,40,0,0,0
-Senonais,74,1,0,0
+Senonais,74,2,1,1
 Sisteronnais,35,1,1,0
 Soissonnais,184,83,2,0
 Sologne,106,0,2,0
-Sologne Bourbonnaise,123,79,122,3
+Sologne Bourbonnaise,123,81,123,8
 Suisse Normande,128,0,1,0
 Tardenois,75,8,0,0
 Tarentaise,31,0,0,0
