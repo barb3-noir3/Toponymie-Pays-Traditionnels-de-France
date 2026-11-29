@@ -22,7 +22,7 @@ Par ordre de fiabilité décroissante :
 | Rang | Type de source | Exemples |
 |---|---|---|
 | 1 | **Documents originaux** : chartes, cartulaires, pouillés, terriers, polyptyques, monnaies, inscriptions, itinéraires antiques | Polyptyque d'Irminon, cartulaires abbatiaux, monnaies mérovingiennes, Table de Peutinger |
-| 2 | **Dictionnaires topographiques** qui relèvent ces documents | DicoTopo (CTHS), dictionnaires topographiques départementaux, Chazaud (Allier) |
+| 2 | **Dictionnaires topographiques** qui relèvent ces documents | Dictionnaires topographiques départementaux (Matton pour l'Aisne, Chazaud pour l'Allier…) ; DicoTopo (CTHS), qui les transcrit |
 | 3 | **Ouvrages de toponymie scientifique** | Nègre, Dauzat et Rostaing, Lacroix, Delamarre, ouvrages régionaux (§ 9), *Revue internationale d'onomastique* |
 | 4 | **Monographies locales et érudition régionale** | Monographies communales, bulletins de sociétés savantes, dictionnaires des communes |
 | 5 | **Sources de seconde main non vérifiées** | Wikipédia (toutes langues), blogs, sites de mairies |
@@ -34,16 +34,16 @@ Par ordre de fiabilité décroissante :
 - En cas de désaccord au même rang, on retient l'avis le plus récent et le mieux argumenté. L'autre est consigné en `Notes`.
 
 **Règles de priorité par domaine**
-- **Formes anciennes** : DicoTopo et les dictionnaires topographiques départementaux servent d'**index** : ils indiquent où chercher. On remonte ensuite au document qu'ils citent (charte, cartulaire, pouillé, terrier…) et on saisit la forme **telle qu'elle figure dans ce document ou dans son édition**, pas telle que la rapporte le dictionnaire (voir « Source » et « Utilisation de DicoTopo », § 4).
+- **Formes anciennes** : on préfère toujours la source la plus proche du document. Une édition de cartulaire ou de pouillé passe avant le dictionnaire topographique qui la cite ; le dictionnaire topographique imprimé, dans le domaine public, passe avant DicoTopo, qui le transcrit. DicoTopo sert d'**index** : il indique où chercher. On saisit la forme **telle qu'elle figure dans le document, son édition ou le dictionnaire consulté**, avec la page (voir « Source », « Témoin » et « Utilisation de DicoTopo », § 4).
 - **Étymons gaulois** : **Jacques Lacroix fait référence** et l'emporte sur Nègre, Dauzat, Rostaing et Delamarre. Les autres avis sont consignés en `Notes` lorsqu'ils divergent.
 - **Domaines régionaux** (breton, basque, scandinave, flamand…) : les ouvrages spécialisés de la région (§ 9) priment sur les dictionnaires généraux.
 
 ## 3. Démarche pour traiter une commune
 
-1. **Relever toutes les formes anciennes disponibles** et les classer par date.
+1. **Relever toutes les formes anciennes disponibles** et les classer par date, en notant pour chacune le document (témoin), l'ouvrage consulté et sa page.
 2. **Retenir la plus ancienne forme fiable** pour `Forme ancienne` et `Date / siècle`. Les autres formes utiles passent en `Notes`.
 3. **Identifier les formants** : radical, suffixe (*-acum*, *-etum*, *-ialo*, *-dunum*…), élément de composition (*-villa*, *-curtis*, *-tot*, *Plou-*, *Ker-*…), déterminant (*Saint-*, *-le-Châtel*, *-sur-Loire*…).
-4. **Chercher l'étymon dans les ouvrages de rang 3** et vérifier qu'il est compatible avec l'évolution phonétique des formes relevées.
+4. **Chercher l'étymon dans les ouvrages de rang 3** et vérifier qu'il est compatible avec l'évolution phonétique des formes relevées. **Toute la toponymie ne vient pas des noms de personnes** : avant de lire « nom de personne + suffixe », on examine les **mots communs** qui ont fait les noms de lieux (appellatifs du relief, des eaux, de la végétation, de l'habitat, des défenses, des églises, des activités : *robur*, *fraxinetum*, *\*verno-*, *\*cassanos*, *\*brogilo-*, *basilica*, *mansionile*, *firmitas*…), selon la démarche de Lacroix.
 5. **Déterminer la strate linguistique** (§ 5).
 6. **Évaluer la certitude** (§ 6).
 7. **Classer le type de nom** (§ 7).
@@ -52,10 +52,10 @@ Par ordre de fiabilité décroissante :
 ## 4. Règles de saisie
 
 ### Format des fichiers
-- Un fichier par province ou ensemble régional, dans `donnees/`, nommé en minuscules, sans accent ni espace : `bourbonnais.csv`, `pays-de-caux.csv`, `flandre-maritime.csv`.
-- **UTF-8 sans BOM, séparateur virgule, guillemets doubles** autour des champs contenant une virgule.
+- Un fichier par pays traditionnel, dans `pays/`, nommé d'après le pays tel qu'il figure dans `referentiels/pays.csv` : `Bocage Bourbonnais.csv`, `Multien.csv`. Les sous-pays sont dans le fichier de leur pays (colonne `Sous-pays retenu`).
+- **UTF-8 avec BOM, séparateur virgule, guillemets doubles** autour des champs contenant une virgule, fins de ligne LF.
 - Les dix-huit colonnes standard, **dans l'ordre du README**, sans en ajouter ni en retirer. Une colonne nouvelle se propose dans une Issue et s'ajoute alors à tous les fichiers.
-- Une ligne par commune. Le `Code INSEE` est la clé unique **de toute la base** : une commune n'apparaît que dans un seul fichier.
+- Une ligne par commune, triée par nom de commune puis par code INSEE. Le `Code INSEE` est la clé unique **de toute la base** : une commune n'apparaît que dans un seul fichier.
 - **Une cellule sans information reste vide.** On n'écrit jamais `0`, `-`, `?` ou `N/A`.
 
 > ⚠️ **Attention à Excel** : ouvrir puis enregistrer un CSV dans Excel peut supprimer le zéro initial des codes INSEE (`03001` → `3001`) et changer l'encodage ou le séparateur. Préférez LibreOffice (en déclarant les colonnes en « Texte » à l'import), un éditeur de texte ou l'éditeur intégré de GitHub.
@@ -88,18 +88,41 @@ Par ordre de fiabilité décroissante :
   - Cette règle déroge volontairement à celle du siècle seul (première année du siècle), qui vaut pour les chartes et autres documents écrits.
 - Forme connue par une **copie tardive** d'un acte ancien : on date l'acte, et non la copie, en le signalant en `Notes`.
 
-### `Source`
-- Format : `Auteur, Titre abrégé, tome, page`. Plusieurs sources sont séparées par ` ; `.
-- Quand une attestation est connue par un intermédiaire, on cite **le document d'origine, puis l'ouvrage qui le rapporte**, séparés par un tiret cadratin : `Cartulaire de Sauxillanges — Dauzat & Rostaing`.
+### Document, ouvrage et page : `Source`, `Témoin`, `Nature du témoin`, `Page`, `Acte`
+
+Une attestation met en jeu trois choses qu'on ne confond pas :
+- le **témoin** : le document ancien qui porte la forme (charte, acte d'un cartulaire, pouillé, terrier, monnaie…) ;
+- l'**ouvrage** : le livre moderne où on l'a lue (édition du cartulaire, dictionnaire topographique, ouvrage de toponymie) ;
+- l'**endroit** de cet ouvrage : page et, pour une édition d'actes, numéro de l'acte.
+
+Une forme a au plus un témoin, mais peut être rapportée par plusieurs ouvrages : on cite celui qu'on a consulté, le plus proche du document (§ 2).
+
+**`Source`**
+- Format : `Abréviation de l'ouvrage, p. N`, suivi, après un deux-points, du document que l'ouvrage cite : `Mannier 1861, p. 191 : petit cartulaire de Cambrai`. Plusieurs sources sont séparées par ` ; `.
+- Quand une attestation est connue par un intermédiaire qui ne donne pas la page, on cite **le document d'origine, puis l'ouvrage qui le rapporte**, séparés par un tiret cadratin : `Cartulaire de Sauxillanges — Dauzat & Rostaing`.
 - Une source lue chez un tiers est signalée par `via` : `Nègre, TGF (via Wikipédia)`.
 - Les abréviations sont celles du § 9. Une abréviation nouvelle doit y être ajoutée dans la même Pull Request.
 
+**`Témoin`**
+- Le document, **tel que l'ouvrage de la colonne `Source` le cite**, avec sa localisation propre (folio, numéro d'acte, cote) : `Cart. Landévenec, acte 35`, `cart. de l'abb. de Thenailles, f° 47`.
+- Un témoin par acte : deux formes tirées du même acte partagent le même témoin ; deux actes du même cartulaire sont deux témoins.
+- Une cote d'archives sans autre précision est un témoin (`acte, arch. de l'Emp. L 996`) ; un fonds seul est noté comme tel (`abb. de Villelongue, fonds, acte non précisé`).
+- Un **recueil imprimé** (*Gallia christiana*, une compilation érudite) n'est pas un témoin : c'est un ouvrage intermédiaire, cité dans `Source`.
+- Les **sigles** d'un dictionnaire (« CSL », « P.V.M ») sont développés d'après la liste des abréviations de ce dictionnaire avant d'être saisis.
+- Le champ reste vide tant que le document n'est pas identifié.
+
+**`Nature du témoin`**
+Liste fermée (voir le README) : `original`, `copie`, `cartulaire`, `pouillé`, `monnaie`, `chronique`, `censier`, `autre`. Une charte connue par un cartulaire est un `cartulaire` (l'acte et sa copie n'ont pas la même date) ; un vidimus ou une copie isolée est une `copie`. Vide si `Témoin` est vide.
+
+**`Page` et `Acte`**
+La page imprimée de l'ouvrage de la colonne `Source` (pas celle du fichier PDF) et, pour une édition d'actes numérotés, le numéro de l'acte. Nombres seuls : `161`, `35`.
+
 ### Utilisation de DicoTopo
 DicoTopo (CTHS / École nationale des chartes) est placé sous licence **CC BY-NC-ND 3.0 FR**. Cette licence interdit la modification et la réutilisation commerciale ; elle n'est pas compatible avec la licence de ce dépôt (CC BY-NC-SA 4.0). Pour ne pas reproduire leur base, on applique les règles suivantes :
-1. **DicoTopo est un index, pas une source de copie.** On y repère l'existence d'une attestation et le document qui la porte, puis on consulte ce document (original, édition ou dictionnaire départemental du domaine public) et on saisit la forme et la date **d'après lui**.
+1. **DicoTopo est un index, pas une source de copie.** On y repère l'existence d'une attestation et le document qui la porte, puis on consulte ce document (original, édition ou dictionnaire départemental du domaine public) et on saisit la forme et la date **d'après lui**. Quand le dictionnaire topographique imprimé que DicoTopo transcrit est consulté, c'est lui qui est cité, avec sa page.
 2. **Aucune copie en série.** On ne récupère pas les entrées de DicoTopo par API, scraping ou copier-coller pour les verser dans la base. Le travail se fait commune par commune.
 3. **On cite le document consulté en premier** : `Cartulaire de X, acte de 1301 — via DicoTopo`. La mention `via DicoTopo` indique que la piste vient de là ; elle est obligatoire dans ce cas.
-4. **Si le document n'a pas pu être consulté** et que la forme est reprise de DicoTopo, on le signale dans `Notes` par `forme d'après DicoTopo, source non vérifiée`. Ces lignes pourront être retirées sans toucher au reste si DicoTopo en fait la demande.
+4. **Une forme seulement reprise de DicoTopo n'est pas publiée.** Tant que ni le document ni le dictionnaire imprimé n'ont été consultés, la forme reste hors du dépôt : `Forme ancienne`, `Date / siècle` et `Source` restent vides, ou donnent la plus ancienne forme vérifiée d'une autre provenance. L'étymologie, la strate et le type de nom sont publiés normalement. Seules exceptions : les communes dont la fiche a été vérifiée forme par forme.
 5. **Pas de reprise des interprétations de DicoTopo** (identifications, hypothèses étymologiques) sans les avoir confrontées aux ouvrages de rang 3 et sans citer ceux-ci.
 
 ### `Étymon et explication`
@@ -128,6 +151,8 @@ Trois conséquences :
    - *Watenus + -acum* (Gannat) → `Germanique`
 
    La même règle s'applique aux composés en *-villa* et *-curtis* : nom de personne germanique + *villa* → `Germanique` ; nom de personne norrois + *villa* → `Scandinave`.
+
+**Un nom en *-acum* n'est pas toujours un « domaine de ».** Le suffixe s'ajoute aussi à des mots communs (appellatif + *-acum* : *buxus* « buis », *fraxinus* « frêne », *alnus* « aulne »…), et la strate est alors celle de ce mot. Cette lecture se réserve aux radicaux qui portent clairement un sens : un radical court ou douteux ne suffit pas. Enfin, certaines formes en *-acum* sont des latinisations de clercs, plaquées tardivement (XIIIe–XIVe s.) sur un nom roman : une forme en *-acum* isolée et tardive ne prouve pas un domaine gallo-romain, et la certitude est alors `Discutée` (§ 6).
 
 ### Valeurs
 
@@ -172,7 +197,7 @@ La liste compte **15 strates**, qui font norme pour toutes les provinces. Pour l
 
 ## 7. Types de nom
 
-On choisit **une seule** catégorie : celle du **sens premier** de l'élément principal du nom.
+On choisit **une seule** catégorie : celle du **sens premier** de l'élément principal du nom. `Anthroponyme` n'est jamais un choix par défaut : un élément n'est classé « nom de personne » que si un ouvrage de rang 3 le lit ainsi ou si le nom est attesté (EDH, § 9), et après avoir écarté un mot commun de même forme.
 
 | Valeur | Définition | Exemples de formants |
 |---|---|---|
@@ -240,6 +265,25 @@ Pour les noms formés sur un nom de personne (*-acum*, *-anum*, *villa*, *curtis
 - La couverture de l'EDH est inégale (bonne en Narbonnaise et dans les Germanies, faible en Lyonnaise, en Aquitaine et en Belgique) : l'absence d'un nom ne prouve pas qu'il n'existait pas.
 - Ce fichier est sous **CC BY-SA 4.0**, comme les données de l'EDH dont il dérive (voir `referentiels/LICENCE-EDH.md`).
 
+### Dictionnaires topographiques et éditions de documents
+
+Les ouvrages les plus cités dans la colonne `Source`. Leur abréviation est suivie de la page (`Matton 1871, p. 12`).
+
+| Département | Abréviation | Référence complète |
+|---|---|---|
+| Ain | **Philipon 1911** | Édouard Philipon, *Dictionnaire topographique du département de l'Ain*, 1911 |
+| Aisne | **Matton 1871** | Auguste Matton, *Dictionnaire topographique du département de l'Aisne*, 1871 |
+| Aube | **Boutiot & Socard 1874** | Théophile Boutiot et Émile Socard, *Dictionnaire topographique du département de l'Aube*, 1874 |
+| Aude | **Sabarthès 1912** | Antoine Sabarthès, *Dictionnaire topographique du département de l'Aude*, 1912 |
+| Hérault | **Thomas 1865** | Eugène Thomas, *Dictionnaire topographique du département de l'Hérault*, 1865 |
+| Indre | **Hubert 1889** | Eugène Hubert, *Dictionnaire historique, géographique et statistique de l'Indre*, 1889 |
+| Morbihan | **Rosenzweig 1870** | Louis Rosenzweig, *Dictionnaire topographique du département du Morbihan*, 1870 |
+| Nord | **Mannier 1861** | Ernest Mannier, *Études étymologiques, historiques et comparatives sur les noms des villes, bourgs et villages du département du Nord*, 1861 |
+| Pyrénées-Atlantiques | **Raymond 1863** | Paul Raymond, *Dictionnaire topographique du département des Basses-Pyrénées*, 1863 |
+| Finistère | **Cart. Landévenec** | *Cartulaire de l'abbaye de Landévenec*, cité par numéro d'acte et page |
+| Province de Lyon | **Pouillés.Lyon** | Auguste Longnon, *Pouillés de la province de Lyon* (Recueil des historiens de la France, Pouillés) |
+| Province de Bourges | **Pouillés prov. Bourges** | Jacques de Font-Réaulx, *Pouillés de la province de Bourges*, Paris, 1962 (Recueil des historiens de la France, Pouillés, t. IX) |
+
 ### Ouvrages régionaux
 
 Chaque province ajoute ici ses ouvrages de référence et ses abréviations propres.
@@ -282,7 +326,7 @@ Chaque province ajoute ici ses ouvrages de référence et ses abréviations prop
 2. Le titre indique le code INSEE et la commune : `03002 Agonges — nouvelle attestation 1155`.
 3. La description donne **la source complète** et, si possible, un lien ou une capture de la page consultée.
 4. Les propositions sans source ne sont acceptées qu'en `Notes`, marquées « hypothèse non publiée ».
-5. **Nouvelle province** : ouvrir d'abord une Issue avec la liste de ses pays et sous-pays ; une fois validée, l'ajouter à `referentiels/pays.csv`, puis créer le fichier `donnees/<province>.csv`.
+5. **Nouveau pays, nouveau sous-pays ou rattachement contesté** : ouvrir d'abord une Issue avec la justification historique (§ 4, « Pays retenu ») ; une fois la proposition retenue, le pays est ajouté à `referentiels/pays.csv`, puis à son fichier dans `pays/`.
 6. Un désaccord se discute dans l'Issue ou la Pull Request ; la base reflète ensuite l'état de la discussion (§ 1, principe 5).
 
 ---
